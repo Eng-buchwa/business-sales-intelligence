@@ -1,4 +1,3 @@
-
 import pandas as pd
 
 
@@ -21,7 +20,7 @@ def clean_sales_data(df: pd.DataFrame) -> pd.DataFrame:
             "product",
             "category",
             "quantity",
-            "unit_price"
+            "unit_price",
         ]
     )
 
@@ -29,10 +28,7 @@ def clean_sales_data(df: pd.DataFrame) -> pd.DataFrame:
     df = df.drop_duplicates(subset=["transaction_id"])
 
     # Ensure quantity and price are positive
-    df = df[
-        (df["quantity"] > 0) &
-        (df["unit_price"] > 0)
-    ]
+    df = df[(df["quantity"] > 0) & (df["unit_price"] > 0)]
 
     # Calculate revenue
     df["revenue"] = df["quantity"] * df["unit_price"]

@@ -1,9 +1,8 @@
-
-import matplotlib.pyplot as plt
-import seaborn as sns
-import pandas as pd
 from pathlib import Path
 
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
 
 # Output directory
 CHART_DIR = Path("outputs/charts")
@@ -18,11 +17,7 @@ def plot_revenue_by_product(summary: pd.DataFrame):
 
     plt.figure(figsize=(10, 6))
 
-    sns.barplot(
-        data=summary,
-        x="product",
-        y="total_revenue"
-    )
+    sns.barplot(data=summary, x="product", y="total_revenue")
 
     plt.title("Total Revenue by Product")
     plt.xlabel("Product")
@@ -39,11 +34,7 @@ def plot_revenue_by_category(summary: pd.DataFrame):
 
     plt.figure(figsize=(8, 6))
 
-    sns.barplot(
-        data=summary,
-        x="category",
-        y="total_revenue"
-    )
+    sns.barplot(data=summary, x="category", y="total_revenue")
 
     plt.title("Total Revenue by Category")
     plt.xlabel("Category")
@@ -59,12 +50,7 @@ def plot_monthly_sales(monthly: pd.DataFrame):
 
     plt.figure(figsize=(10, 6))
 
-    sns.lineplot(
-        data=monthly,
-        x="month",
-        y="total_revenue",
-        marker="o"
-    )
+    sns.lineplot(data=monthly, x="month", y="total_revenue", marker="o")
 
     plt.title("Monthly Revenue Trend")
     plt.xlabel("Month")
@@ -80,13 +66,7 @@ def plot_quantity_vs_revenue(df: pd.DataFrame):
 
     plt.figure(figsize=(10, 6))
 
-    sns.scatterplot(
-        data=df,
-        x="quantity",
-        y="revenue",
-        hue="category",
-        s=100
-    )
+    sns.scatterplot(data=df, x="quantity", y="revenue", hue="category", s=100)
 
     plt.title("Quantity Sold vs Revenue")
     plt.xlabel("Quantity Sold")

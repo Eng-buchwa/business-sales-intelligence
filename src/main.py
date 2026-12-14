@@ -1,25 +1,21 @@
-
 from pathlib import Path
-
-from pathlib import Path
-
-from src.data_loader import load_sales_data
-from src.data_cleaning import clean_sales_data
 
 from src.analysis import (
-    calculate_total_revenue,
     calculate_total_quantity,
-    get_product_performance,
+    calculate_total_revenue,
     get_category_performance,
     get_monthly_sales,
+    get_product_performance,
 )
-
+from src.data_cleaning import clean_sales_data
+from src.data_loader import load_sales_data
 from src.visualization import (
-    plot_revenue_by_product,
-    plot_revenue_by_category,
     plot_monthly_sales,
     plot_quantity_vs_revenue,
+    plot_revenue_by_category,
+    plot_revenue_by_product,
 )
+
 
 def main():
     print("=" * 50)
